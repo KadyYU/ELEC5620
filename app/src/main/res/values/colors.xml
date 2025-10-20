@@ -20,4 +20,12 @@
 
     <color name="primary">#6200EE</color>
     <color name="gray">#888888</color>
+
+    <color name="alert_bg">#F2F7FF</color>            <!-- 页面浅蓝背景 -->
+    <color name="alert_title">#1B3A57</color>         <!-- 标题/返回箭头色 -->
+    <color name="alert_text_primary">#16202A</color>  <!-- 正文字色 -->
+    <color name="alert_input_bar_bg">#EAF1FF</color>  <!-- 输入栏底色 -->
+    <color name="alert_input_hint">#73849A</color>    <!-- Hint 文字色 -->
+    <color name="alert_send_tint">#2962FF</color>     <!-- 发送图标色 -->
+    <color name="alert_border">#D4E1FF</color>        <!-- 输入框下划线色 -->
 </resources>

@@ -34,7 +34,7 @@
             android:exported="false" /> <!-- Google 地图 的 meta-data -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyB4X5JOJ8SYYVsIAOhavjQ_T4CvLv6pMV4" />
+            android:value="AIzaSyBuFOJ2Ey0ohtvQDeGOkVqjpSlMoBxXV5o" />
 
         <activity
             android:name=".Map"

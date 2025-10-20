@@ -59,5 +59,8 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.maps.android:android-maps-utils:2.2.0")
 
+    implementation("com.google.firebase:firebase-ai")
+    implementation("com.google.guava:guava:32.1.3-android")
+    implementation(platform("com.google.firebase:firebase-bom:34.3.0"))
 }
 
