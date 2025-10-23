@@ -449,7 +449,7 @@ public class Map extends AppCompatActivity implements OnMapReadyCallback {
         marker.setSnippet("Precipitation: " + precipitationValue + " mm");
         marker.showInfoWindow();
 
-        // 群组用户需要涂色
+        // Group users need to color.
         LatLng memberLatLng = marker.getPosition();
         CircleOptions circleOptions = new CircleOptions()
                 .center(memberLatLng)
@@ -459,7 +459,7 @@ public class Map extends AppCompatActivity implements OnMapReadyCallback {
                 .strokeWidth(5);
         googleMap.addCircle(circleOptions);
 
-        // 检查洪水风险
+        // Assess flood risks
         checkFloodRisk(precipitationValue, memberLatLng);
         buffer.clear();
     }

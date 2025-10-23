@@ -28,28 +28,28 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class Home extends AppCompatActivity {
     private static final String PREFS_NAME = "AccessibilityPrefs";
-    private static final String HIGH_CONTRAST_KEY = "high_contrast_mode";  // 键值用于存储高对比度模式状态
-    private static final String BACKGROUND_COLOR_KEY = "background_color"; // 键值用于存储背景颜色
-    private static final String COLORBLIND_MODE_KEY = "colorblind_mode";  // 键值用于存储色盲模式
-    private String[] colorblindModes = {"None", "Red-Green Blind", "Blue-Yellow Blind", "Full Color Blind"}; // 色盲模式列表
+    private static final String HIGH_CONTRAST_KEY = "high_contrast_mode";  // The key-value pair is used to store the high-contrast mode status.
+    private static final String BACKGROUND_COLOR_KEY = "background_color"; // The key-value pair is used to store the background colour.
+    private static final String COLORBLIND_MODE_KEY = "colorblind_mode";  // The key value is used to store the colour blindness mode.
+    private String[] colorblindModes = {"None", "Red-Green Blind", "Blue-Yellow Blind", "Full Color Blind"}; // Color Blindness Mode List
     BottomNavigationView bottomNavigationView;
-    //监听生命周期 csr加
+    //Monitoring the CSR lifecycle
     String Tag = "my_tag";
-    //跳转到help页 csr加
+    //Jump to the help page CSR addition
     private ImageView mB_help;
-    //跳转到notification页 csr加
+    //Redirect to the notification page Add CSR
     private ImageView mB_notification;
-    //跳转到tips页 csr加
+    //Jump to tips page Add CSR
     private ImageView mB_maps;
-    //跳转到profile页 csr加
+    //Jump to profile page CSR Plus
     private ImageView mB_profile;
-    //emergency call sxl加
+    //emergency call sxl加 plus
     private ImageView mB_search;
     private ImageView emergency_call;
     private ImageView mB_accessibility;
     private ImageView mB_tips;
-    private DrawerLayout drawerLayout;  // DrawerLayout 引用
-    private ImageView folderIcon;       // Folder 图标引用
+    private DrawerLayout drawerLayout;  // DrawerLayout reference
+    private ImageView folderIcon;       // Folder Icon Reference
     private ImageView contact_button;
 
     @Override
@@ -59,16 +59,16 @@ public class Home extends AppCompatActivity {
 
 
 
-        // 检查高对比度模式状态并应用字体加粗和增大效果
+        // Check high-contrast mode status and apply bold and enlarged font effects
         SharedPreferences preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         boolean isHighContrastEnabled = preferences.getBoolean(HIGH_CONTRAST_KEY, false);
-        boolean isBackgroundBlack = preferences.getBoolean(BACKGROUND_COLOR_KEY, false); // 检查背景颜色状态
-        int colorblindMode = preferences.getInt(COLORBLIND_MODE_KEY, 0); // 获取存储的色盲模式
+        boolean isBackgroundBlack = preferences.getBoolean(BACKGROUND_COLOR_KEY, false); // Check the background color status
+        int colorblindMode = preferences.getInt(COLORBLIND_MODE_KEY, 0); // Retrieve stored color blindness modes
 
         applyHighContrastMode(isHighContrastEnabled, isBackgroundBlack);
-        applyColorblindMode(colorblindMode);  // 应用色盲模式
+        applyColorblindMode(colorblindMode);  // Enable Color Blind Mode
 
-        // 全屏设置
+        // Full-Screen Settings
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = getWindow().getInsetsController();
@@ -92,7 +92,7 @@ public class Home extends AppCompatActivity {
 
         Log.d(Tag, "onCreate: ");
 
-        // 跳转逻辑
+        // Redirect Logic
         mB_help = findViewById(R.id.Emergency_Contact);
         mB_help.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -162,7 +162,7 @@ public class Home extends AppCompatActivity {
 
 
 
-        // 跳转手机拨号页面，自动输入000求救号码
+        // Redirect to the mobile dialing page and automatically enter the 000 emergency number.
         emergency_call = findViewById(R.id.Blue_Background);
         emergency_call.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
@@ -176,44 +176,45 @@ public class Home extends AppCompatActivity {
         });
     }
 
-    // 应用高对比度模式和背景颜色
+    // Apply high-contrast mode and background color
     private void applyHighContrastMode(boolean enable, boolean isBlackBackground) {
         View rootView = findViewById(R.id.main);
 
         if (isBlackBackground) {
-            rootView.setBackgroundColor(Color.BLACK);  // 设置背景为黑色
+            rootView.setBackgroundColor(Color.BLACK);  // Set the background to black
         } else {
-            rootView.setBackgroundColor(Color.WHITE);  // 设置背景为白色
+            rootView.setBackgroundColor(Color.WHITE);  // Set the background to white
         }
 
 
     }
 
-    // 应用色盲模式
+    // Enable Color Blind Mode
     private void applyColorblindMode(int mode) {
         View rootView = findViewById(R.id.main);
 
         switch (mode) {
-            case 0: // 无色盲模式
+            case 0: // Color Blindness Mode
                 resetColorsToDefault(rootView);
                 break;
-            case 1: // 红绿色盲模式
+            case 1: // Red-Green Color Blind Mode
                 setColorsForRedGreenBlind(rootView);
                 break;
-            case 2: // 蓝黄色盲模式
+            case 2: //  Blue-Yellow Color Blind Mode
                 setColorsForBlueYellowBlind(rootView);
                 break;
-            case 3: // 全色盲模式
+            case 3: // Full Color Blind Mode
                 setColorsForFullColorBlind(rootView);
                 break;
         }
     }
 
-    // 红绿色盲模式颜色设置
+    // Color Settings for Red-Green Color Blindness Mode
     private void setColorsForRedGreenBlind(View view) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
-            textView.setTextColor(Color.BLUE); // 将红色和绿色替换为蓝色等高对比色
+            textView.setTextColor(Color.BLUE); // Replace red and green with blue and other high-contrast colors.
+
         }
 
         if (view instanceof ViewGroup) {
@@ -225,11 +226,11 @@ public class Home extends AppCompatActivity {
         }
     }
 
-    // 蓝黄色盲模式颜色设置
+    // Blue-Yellow Color Blind Mode Settings
     private void setColorsForBlueYellowBlind(View view) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
-            textView.setTextColor(Color.RED); // 将蓝色和黄色替换为红色等高对比色
+            textView.setTextColor(Color.RED); // Replace blue and yellow with red and other high-contrast colors.
         }
 
         if (view instanceof ViewGroup) {
@@ -241,11 +242,11 @@ public class Home extends AppCompatActivity {
         }
     }
 
-    // 全色盲模式颜色设置
+    // Color Settings for Full Color Blind Mode
     private void setColorsForFullColorBlind(View view) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
-            textView.setTextColor(Color.BLACK); // 使用黑白对比色
+            textView.setTextColor(Color.BLACK); // Use black and white contrasting colors
         }
 
         if (view instanceof ViewGroup) {
@@ -257,11 +258,11 @@ public class Home extends AppCompatActivity {
         }
     }
 
-    // 恢复默认颜色
+    // Restore default colours
     private void resetColorsToDefault(View view) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
-            textView.setTextColor(Color.BLACK); // 恢复默认颜色
+            textView.setTextColor(Color.BLACK); // Restore default colors
         }
 
         if (view instanceof ViewGroup) {
@@ -273,16 +274,16 @@ public class Home extends AppCompatActivity {
         }
     }
 
-    // 遍历所有视图并应用字体样式
+    // Iterate through all views and apply font styles
     private void traverseViewsAndApplyStyle(View view, boolean enable) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
             if (enable) {
                 textView.setTypeface(null, Typeface.BOLD);
-                textView.setTextSize(24);  // 字体大小为 24sp
+                textView.setTextSize(24);  // Font size: 24sp
             } else {
                 textView.setTypeface(null, Typeface.NORMAL);
-                textView.setTextSize(18);  // 恢复默认大小
+                textView.setTextSize(18);  // Restore default size
             }
         }
 

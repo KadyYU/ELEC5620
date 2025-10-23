@@ -26,10 +26,10 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 public class Setting extends AppCompatActivity {
     BottomNavigationView bottomNavigationView;
-    // 日志标签
+    // Log Tags
     private static final String TAG = "ProfileNotLog";
     private TextView text_private;
-    // UI 元素
+    // UI elements
     private TextView text_profile;
     private ImageView mB_profile;
     private ImageView contact_button;
@@ -37,7 +37,7 @@ public class Setting extends AppCompatActivity {
     private TextView btnLoginLogout;
     private TextView text_username;
 
-    // SharedPreferences 用于存储登录状态
+    // SharedPreferences is used to store login status.
     private SharedPreferences sharedPreferences;
     private static final String PREF_NAME = "user_prefs";
     private static final String KEY_IS_LOGGED_IN = "is_logged_in";
@@ -48,18 +48,18 @@ public class Setting extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_setting);
 
-        // 设置全屏并隐藏系统导航栏
+        // Set to full screen and hide the system navigation bar
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = getWindow().getInsetsController();
             if (controller != null) {
-                // 隐藏导航栏
+                // Hide navigation bar
                 controller.hide(WindowInsets.Type.navigationBars());
-                // 设置系统栏行为，允许通过滑动显示导航栏
+                // Configure system bar behavior to enable navigation bar display via swipe gesture.
                 controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             }
         } else {
-            // 对于 API 30 以下的版本，使用旧的沉浸模式实现
+            // For API levels below 30, use the legacy immersion mode implementation.
             getWindow().getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                             | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -67,7 +67,7 @@ public class Setting extends AppCompatActivity {
                             | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
         }
 
-        // 处理窗口内边距
+        // Handling Window Inner Margins
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -107,30 +107,30 @@ public class Setting extends AppCompatActivity {
             }
             return true;
         });
-        // 初始化返回按钮
+        //Initialise the return button
 
-        // 初始化 SharedPreferences
+        // Initialise  SharedPreferences
         sharedPreferences = getSharedPreferences(PREF_NAME, MODE_PRIVATE);
-        // 初始化登录/登出按钮
+        // Initialize Login/Logout Button
         btnLoginLogout = findViewById(R.id.logout);
 
-        // 根据登录状态更新按钮
+        // Update button based on login status
         updateButton();
 
-        // 设置按钮点击事件
+        // Set button click event
         btnLoginLogout.setOnClickListener(v -> {
             if (isLoggedIn()) {
-                // 已登录，执行登出操作
+                // You are logged in. Performing logout operation.
                 logout();
             } else {
-                // 未登录，跳转到登录界面
+                // Not logged in. Redirecting to login page.
                 Intent intent = new Intent(Setting.this, login_activity.class);
                 startActivity(intent);
             }
         });
 
 
-        // 如果已登录但 currentUser 为 null，尝试初始化 currentUser
+        // If logged in but currentUser is null, attempt to initialize currentUser.
         if (isLoggedIn() && login_activity.currentUser == null) {
             String username = sharedPreferences.getString(KEY_USERNAME, null);
             if (username != null) {
@@ -139,12 +139,12 @@ public class Setting extends AppCompatActivity {
         }
     }
 
-    // 检查是否已登录
+    // Check if you are logged in
     private boolean isLoggedIn() {
         return sharedPreferences.getBoolean(KEY_IS_LOGGED_IN, false);
     }
 
-    // 更新按钮的显示内容
+    // Display text for the update button
     private void updateButton() {
         text_login = findViewById(R.id.logout);
         //text_username = findViewById(R.id.not_logged_in);
@@ -158,7 +158,7 @@ public class Setting extends AppCompatActivity {
                 String username = sharedPreferences.getString(KEY_USERNAME, "User");
                 text_login.setText(R.string.logout);
                 // text_username.setText(username);
-                // 您也可以在此处重新初始化 currentUser
+                // You can also reinitialize currentUser here.
                 retrieveCurrentUser(username);
             }
         } else {
@@ -167,24 +167,24 @@ public class Setting extends AppCompatActivity {
         }
     }
 
-    // 登出操作
+    // Logout operation
     private void logout() {
-        // 清除登录状态
+        // Clear Login Status
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.clear();
         editor.apply();
 
-        // 清除当前用户信息
+        // Clear current user information
         login_activity.currentUser = null;
 
-        // 更新按钮显示
+        // Update button displayed
         updateButton();
 
-        // 可选择显示提示信息
-        // Toast.makeText(ProfileNotLog.this, "Logged out 已登出", Toast.LENGTH_SHORT).show();
+        // Optional display of prompt messages
+        // Toast.makeText(ProfileNotLog.this, "Logged out ‘You have logged out’.", Toast.LENGTH_SHORT).show();
     }
 
-    // 从数据库检索 currentUser
+    // Retrieve currentUser from the database
     private void retrieveCurrentUser(String username) {
         DatabaseReference usersRef = FirebaseDatabase.getInstance().getReference("users");
         usersRef.child(username).addListenerForSingleValueEvent(new ValueEventListener() {
@@ -193,7 +193,7 @@ public class Setting extends AppCompatActivity {
                 User user = snapshot.getValue(User.class);
                 if (user != null) {
                     login_activity.currentUser = user;
-                    // 更新用户名显示
+                    // Update Username Display
 
                 }
             }

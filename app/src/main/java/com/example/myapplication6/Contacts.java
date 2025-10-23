@@ -45,14 +45,14 @@ public class Contacts extends AppCompatActivity {
     private DatabaseReference usersRef;
     BottomNavigationView bottomNavigationView;
 
-    // 用于存储当前用户的电话号码
+    // Used to store the current user's phone number
     private String currentUserPhone = null;
 
-    // 新增的视图
+    // Newly added views
     private TextView tvReminder;
     private Button btnGoToLogin;
 
-    // SharedPreferences 用于存储登录状态
+    // SharedPreferences is used to store login status.
     private SharedPreferences sharedPreferences;
     private static final String PREF_NAME = "user_prefs";
     private static final String KEY_IS_LOGGED_IN = "is_logged_in";
@@ -65,17 +65,17 @@ public class Contacts extends AppCompatActivity {
         setContentView(R.layout.activity_contacts);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // 设置全屏并隐藏系统导航栏
+            // Set to full screen and hide the system navigation bar
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = getWindow().getInsetsController();
             if (controller != null) {
-                // 隐藏导航栏
+                // Hide navigation bar
                 controller.hide(WindowInsets.Type.navigationBars());
-                // 设置系统栏行为，允许通过滑动显示导航栏
+                // Configure system bar behaviour to enable navigation bar display via swipe gesture.
                 controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             }
         } else {
-            // 对于API 30以下的版本，使用旧的沉浸模式实现
+            // For API levels below 30, use the legacy immersion mode implementation.
             getWindow().getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                             | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -88,19 +88,19 @@ public class Contacts extends AppCompatActivity {
             return insets;
         });
 
-        // 初始化视图
+        //Initialise View
         etAssociatePhone = findViewById(R.id.contact_name_blank);
         btnAssociate = findViewById(R.id.contact_add_button);
         rvGroupMembers = findViewById(R.id.rv_group_members);
 
-        // 新增的视图
+        // Newly added views
         tvReminder = findViewById(R.id.tv_reminder);
         btnGoToLogin = findViewById(R.id.btn_go_to_login);
 
-        // 初始化数据库引用
+        // Initialize database references
         usersRef = FirebaseDatabase.getInstance().getReference("users");
 
-        // 初始化 SharedPreferences
+        // Initialize SharedPreferences
         sharedPreferences = getSharedPreferences(PREF_NAME, MODE_PRIVATE);
 
         if (isLoggedIn()) {
@@ -109,15 +109,15 @@ public class Contacts extends AppCompatActivity {
                 if (username != null) {
                     retrieveCurrentUser(username);
                 } else {
-                    // 用户名不存在，显示登录提醒
+                    // Username does not exist. Display login prompt.
                     showLoginReminder();
                 }
             } else {
-                // 初始化界面
+                // Initialization Interface
                 initializeUI();
             }
         } else {
-            // 用户未登录，显示提醒
+            // User is not logged in. Display a prompt.
             Intent settingIntent = new Intent(Contacts.this, login_activity.class);
             startActivity(settingIntent);
         }
@@ -139,9 +139,9 @@ public class Contacts extends AppCompatActivity {
 
     }
 
-    // 初始化界面
+    //Initialisation Interface
     private void initializeUI() {
-        // 用户已登录，正常显示联系人列表
+        // The user is logged in, and the contact list is displayed normally.
         etAssociatePhone.setVisibility(View.VISIBLE);
         btnAssociate.setVisibility(View.VISIBLE);
         rvGroupMembers.setVisibility(View.VISIBLE);
@@ -151,13 +151,13 @@ public class Contacts extends AppCompatActivity {
 
         currentUserPhone = login_activity.currentUser.username;
 
-        // 初始化列表
+        // Initialize list
         groupMembers = new ArrayList<>();
         adapter = new GroupMemberAdapter(groupMembers, this::onEditClicked, this::onDeleteClicked);
         rvGroupMembers.setLayoutManager(new LinearLayoutManager(this));
         rvGroupMembers.setAdapter(adapter);
 
-        // 设置添加关联用户按钮的点击事件
+        // Set up the click event for the Add Associated User button
         btnAssociate.setOnClickListener(v -> {
             String associatePhone = etAssociatePhone.getText().toString().trim();
             if (associatePhone.isEmpty()) {
@@ -167,33 +167,33 @@ public class Contacts extends AppCompatActivity {
             } else if (associatePhone.equals(currentUserPhone)) {
                 Toast.makeText(Contacts.this, R.string.cannot_associate_self, Toast.LENGTH_SHORT).show();
             } else {
-                // 输入备注
+                // Enter Notes
                 showAddRemarkDialog(associatePhone);
             }
         });
 
-        // 显示关联的用户信息
+        // Display associated user information
         displayGroupMembers();
     }
 
-    // 检查是否已登录
+    // Check if you are logged in
     private boolean isLoggedIn() {
         return sharedPreferences.getBoolean(KEY_IS_LOGGED_IN, false);
     }
 
-    // 从数据库检索 currentUser
+    // Retrieve currentUser from the database
     private void retrieveCurrentUser(String username) {
         usersRef.child(username).addListenerForSingleValueEvent(new ValueEventListener() {
-            // ... 原有代码
+            // ... Original code
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 User user = snapshot.getValue(User.class);
                 if (user != null) {
                     login_activity.currentUser = user;
-                    // 初始化界面
+                    // Initialize Interface
                     initializeUI();
                 } else {
-                    // 用户不存在，可能已被删除，清除登录状态
+                    // User does not exist; may have been deleted. Clearing login status.
                     logout();
                     showLoginReminder();
                 }
@@ -207,9 +207,9 @@ public class Contacts extends AppCompatActivity {
         });
     }
 
-    // 显示登录提醒
+    // Display login reminder
     private void showLoginReminder() {
-        // 用户未登录，显示提醒文字和跳转按钮
+        // User is not logged in. Display a prompt message and a redirect button.
         etAssociatePhone.setVisibility(View.GONE);
         btnAssociate.setVisibility(View.GONE);
         rvGroupMembers.setVisibility(View.GONE);
@@ -218,24 +218,24 @@ public class Contacts extends AppCompatActivity {
         btnGoToLogin.setVisibility(View.VISIBLE);
 
         btnGoToLogin.setOnClickListener(v -> {
-            // 跳转到 Profile 页面（假设您的 Profile 活动为 ProfileNotLog）
+            // Jump to the Profile page (assuming your Profile activity is ProfileNotLog)
             Intent intent = new Intent(Contacts.this, login_activity.class);
             startActivity(intent);
         });
     }
 
-    // 登出操作
+    // Logout operation
     private void logout() {
-        // 清除登录状态
+        // Clear Login Status
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.clear();
         editor.apply();
 
-        // 清除当前用户信息
+        // Clear current user information
         login_activity.currentUser = null;
     }
 
-    // 添加备注对话框
+    // Add Note Dialog Box
     private void showAddRemarkDialog(String associatePhone) {
         final EditText input = new EditText(this);
         input.setHint(R.string.enter_remark);
@@ -250,36 +250,36 @@ public class Contacts extends AppCompatActivity {
                 .show();
     }
 
-    // 关联用户的方法
+    // Methods for Associating Users
     private void associateUser(String associatePhone, String remark) {
-        // 由于已经确认用户已登录，currentUserPhone 不为 null
-        // 检查关联的用户是否存在
+        // Since the user has been confirmed to be logged in, currentUserPhone is not null.
+        // Check whether the associated user exists
         usersRef.child(associatePhone).addListenerForSingleValueEvent(new ValueEventListener() {
-            // ... 原有代码
+            // ... original code
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
-                    // 关联的用户存在，开始关联
+                    // The associated user exists. Begin association.
 
-                    // 更新当前用户的 groups 节点
+                    // Update the groups node for the current user
                     usersRef.child(currentUserPhone).child("groups").child(associatePhone).setValue(remark);
 
-                    // 更新关联用户的 groups 节点（备注可为空）
+                    // Update the groups node for associated users (remarks may be left blank)
                     usersRef.child(associatePhone).child("groups").child(currentUserPhone).setValue("");
 
-                    // 更新本地的 currentUser 对象
+                    // Update the local currentUser object
                     login_activity.currentUser.addGroupMember(associatePhone, remark);
 
                     Toast.makeText(Contacts.this, R.string.association_successful, Toast.LENGTH_SHORT).show();
 
-                    // 清空输入框
+                    // Clear the input field
                     etAssociatePhone.setText("");
 
-                    // 刷新显示关联的用户信息
+                    // Refresh to display associated user information
                     refreshCurrentUserData();
 
                 } else {
-                    // 关联的用户不存在
+                    // The associated user does not exist.
                     Toast.makeText(Contacts.this, R.string.user_not_exist, Toast.LENGTH_SHORT).show();
                 }
             }
@@ -291,7 +291,7 @@ public class Contacts extends AppCompatActivity {
         });
     }
 
-    // 显示关联的用户信息
+    // Display associated user information
     private void displayGroupMembers() {
         if (login_activity.currentUser == null) {
             Toast.makeText(Contacts.this, R.string.please_login_first, Toast.LENGTH_SHORT).show();
@@ -308,24 +308,24 @@ public class Contacts extends AppCompatActivity {
 
         groupMembers.clear();
 
-        // 计数器，用于判断何时所有数据加载完成
+        // Counter, used to determine when all data has finished loading
         final int[] counter = {groups.size()};
 
         for (String phoneNumber : groups.keySet()) {
-            // 获取每个关联用户的信息
+            // Retrieve information for each associated user
             usersRef.child(phoneNumber).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
                     User user = snapshot.getValue(User.class);
                     if (user != null) {
-                        // 将备注添加到 user 对象中
+                        // Add a note to the user object
                         String remark = groups.get(phoneNumber);
                         user.addGroupMember(phoneNumber, remark);
                         groupMembers.add(user);
                     }
                     counter[0]--;
                     if (counter[0] == 0) {
-                        // 所有数据加载完成，更新适配器
+                        // All data loaded. Updating the adapter.
                         adapter.notifyDataSetChanged();
                     }
                 }
@@ -341,10 +341,10 @@ public class Contacts extends AppCompatActivity {
         }
     }
 
-    // 刷新当前用户的数据
+    // Refresh the current user's data
     private void refreshCurrentUserData() {
         usersRef.child(currentUserPhone).addListenerForSingleValueEvent(new ValueEventListener() {
-            // ... 原有代码
+            // ... Original code
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 User updatedUser = snapshot.getValue(User.class);
@@ -352,7 +352,7 @@ public class Contacts extends AppCompatActivity {
                     login_activity.currentUser = updatedUser;
                     displayGroupMembers();
                 } else {
-                    // 如果用户数据为空，清空列表并更新适配器
+                    // If user data is empty, clear the list and update the adapter.
                     groupMembers.clear();
                     adapter.notifyDataSetChanged();
                 }
@@ -365,7 +365,7 @@ public class Contacts extends AppCompatActivity {
         });
     }
 
-    // 编辑按钮点击事件
+    // Edit button click event
     private void onEditClicked(User user) {
         final EditText input = new EditText(this);
         input.setText(user.getGroups().get(user.username));
@@ -380,15 +380,15 @@ public class Contacts extends AppCompatActivity {
                 .show();
     }
 
-    // 更新备注
+    // Update Notes
     private void updateRemark(String phoneNumber, String newRemark) {
         usersRef.child(currentUserPhone).child("groups").child(phoneNumber).setValue(newRemark);
         login_activity.currentUser.updateRemark(phoneNumber, newRemark);
-        // 调用刷新方法
+        // Call the refresh method
         refreshCurrentUserData();
     }
 
-    // 删除按钮点击事件
+    // Delete Button Click Event
     private void onDeleteClicked(User user) {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.confirm_delete)
@@ -400,21 +400,21 @@ public class Contacts extends AppCompatActivity {
                 .show();
     }
 
-    // 删除关联用户
+    // Delete associated users
     private void deleteGroupMember(String phoneNumber) {
-        // 删除当前用户 groups 节点下的关联用户
+        // Delete the associated users under the current user's groups node.
         usersRef.child(currentUserPhone).child("groups").child(phoneNumber).removeValue();
         login_activity.currentUser.removeGroupMember(phoneNumber);
-        // 同时删除对方 groups 节点下的当前用户
+        // Simultaneously remove the current user from the other party's groups node.
         usersRef.child(phoneNumber).child("groups").child(currentUserPhone).removeValue();
-        // 调用刷新方法
+        // Call the refresh method
         refreshCurrentUserData();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // 刷新显示关联的用户信息
+        // Refresh to display associated user information
         if (isLoggedIn() && login_activity.currentUser != null) {
             refreshCurrentUserData();
         }

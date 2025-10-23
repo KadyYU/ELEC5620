@@ -43,9 +43,9 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 public class AlertNotification extends AppCompatActivity {
-    //监听生命周期 csr加
+    //Monitoring the CSR lifecycle
     String Tag="my_tag";
-    //跳转到Home页 csr加
+    //Jump to Home Page csr plus
     private ImageView mB_home;
 
     // ====== chat state ======
@@ -65,25 +65,25 @@ public class AlertNotification extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_alert_notification);
 
-        // 获取从 Map.java 传递的数据
+        // Retrieve data passed from Map.java
         Intent intent = getIntent();
         float precipitation = intent.getFloatExtra("precipitation", 0);
         double latitude = intent.getDoubleExtra("latitude", 0);
         double longitude = intent.getDoubleExtra("longitude", 0);
         long timestamp = intent.getLongExtra("timestamp", 0);
 
-        // 格式化时间
+        // Time formatting
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
         String formattedDate = sdf.format(new Date(timestamp));
 
-        // 显示降雨量、经纬度和时间（保持中文）
+        // Display precipitation amount, latitude and longitude, and time (keep in Chinese)
         TextView alertTextView = findViewById(R.id.alertTextView);
         alertTextView.setText(String.format(Locale.getDefault(),
                 "Flood Risk Alert!\nRainfall: %.2f mm\nLatitude: %.5f\nLongitude: %.5f\nTime: %s",
                 precipitation, latitude, longitude, formattedDate));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // 设置全屏并隐藏系统导航栏
+            // Set to full screen and hide the system navigation bar
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = getWindow().getInsetsController();
             if (controller != null) {
@@ -91,7 +91,7 @@ public class AlertNotification extends AppCompatActivity {
                 controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             }
         } else {
-            // 对于API 30以下的版本，使用旧的沉浸模式实现
+            // For API levels below 30, use the legacy immersion mode implementation.
             getWindow().getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                             | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -250,7 +250,7 @@ public class AlertNotification extends AppCompatActivity {
         public ChatViewHolder(@NonNull View itemView) { super(itemView); }
     }
 
-    // ====== 原有生命周期 ======
+    // ====== Original Lifecycle ======
     @Override
     protected void onStart() {
         super.onStart();

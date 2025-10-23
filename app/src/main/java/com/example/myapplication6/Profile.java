@@ -107,11 +107,11 @@ public class Profile extends AppCompatActivity {
 
                 text_username.setText(username);
             } else {
-                // 尝试从 SharedPreferences 中获取用户名
+                // Attempt to retrieve the username from SharedPreferences
                 String username = sharedPreferences.getString(KEY_USERNAME, "User");
 
                 text_username.setText(username);
-                // 您也可以在此处重新初始化 currentUser
+                // You can also reinitialize currentUser here.
                 retrieveCurrentUser(username);
             }
         } else {
@@ -128,7 +128,7 @@ public class Profile extends AppCompatActivity {
                 User user = snapshot.getValue(User.class);
                 if (user != null) {
                     login_activity.currentUser = user;
-                    // 更新用户名显示
+                    // Update Username Display
                     text_username.setText(user.username);
                 }
             }

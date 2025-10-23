@@ -16,9 +16,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class SurvivalTips extends AppCompatActivity {
-    //监听生命周期 csr加
+    //Monitoring the CSR lifecycle
     String Tag = "my_tag";
-    //跳转到Home页 csr加
+    //Jump to Home Page csr plus
     private ImageView mBtnFirst;
 
     @Override
@@ -28,17 +28,17 @@ public class SurvivalTips extends AppCompatActivity {
         setContentView(R.layout.activity_survial_tips);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // 设置全屏并隐藏系统导航栏
+            // Set to full screen and hide the system navigation bar
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = getWindow().getInsetsController();
             if (controller != null) {
-                // 隐藏导航栏
+                // Hide navigation bar
                 controller.hide(WindowInsets.Type.navigationBars());
-                // 设置系统栏行为，允许通过滑动显示导航栏
+                // Configure system bar behavior to enable navigation bar display via swipe gesture
                 controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             }
         } else {
-            // 对于API 30以下的版本，使用旧的沉浸模式实现
+            // For API levels below 30, use the legacy immersion mode implementation.
             getWindow().getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                             | View.SYSTEM_UI_FLAG_LAYOUT_STABLE

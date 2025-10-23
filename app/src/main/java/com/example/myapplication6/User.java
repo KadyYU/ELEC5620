@@ -28,24 +28,24 @@ public class User {
         return username;
     }
 
-    // 新增方法：添加关联用户及备注
+    // New Method: Add Associated Users and Notes
     public void addGroupMember(String phoneNumber, String remark) {
         groups.put(phoneNumber, remark);
     }
 
-    // 新增方法：获取关联用户列表
+    // New Method: Get Associated User List
     public Map<String, String> getGroups() {
         return groups;
     }
 
-    // 新增方法：更新备注
+    // New Method: Update Notes
     public void updateRemark(String phoneNumber, String newRemark) {
         if (groups.containsKey(phoneNumber)) {
             groups.put(phoneNumber, newRemark);
         }
     }
 
-    // 新增方法：删除关联用户
+    // New Method: Delete Associated User
     public void removeGroupMember(String phoneNumber) {
         groups.remove(phoneNumber);
     }

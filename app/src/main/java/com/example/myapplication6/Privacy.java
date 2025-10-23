@@ -23,13 +23,13 @@ public class Privacy extends AppCompatActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // 设置布局文件，确保 View 被正确加载
+        // Configure the layout file to ensure the View is loaded correctly.
         setContentView(R.layout.activity_privacy);
 
-        // 调整 EdgeToEdge 显示模式
+        // Adjust EdgeToEdge display mode
         EdgeToEdge.enable(this);
 
-        // 处理 Android API 30+ 的全屏模式
+        // Handling Full-Screen Mode for Android API Level 30 and Above
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = getWindow().getInsetsController();
@@ -46,7 +46,7 @@ public class Privacy extends AppCompatActivity {
             );
         }
 
-        // 确保 main 布局已经被正确加载
+        // Ensure the main layout has been loaded correctly.
         View mainView = findViewById(R.id.main);
         if (mainView != null) {
             ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
@@ -58,7 +58,7 @@ public class Privacy extends AppCompatActivity {
 
         }
 
-        // 设置底部导航栏的点击事件
+        // Set up click events for the bottom navigation bar
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setOnItemSelectedListener(item -> {
             if (item.getItemId() == R.id.home) {
@@ -74,7 +74,7 @@ public class Privacy extends AppCompatActivity {
             return true;
         });
 
-        // 返回按钮点击事件
+        // Back button click event
         mB_home = findViewById(R.id.back_button);
         mB_home.setOnClickListener(view -> {
             Intent intent = new Intent(Privacy.this, Setting.class);

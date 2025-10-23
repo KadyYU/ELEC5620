@@ -35,29 +35,29 @@ public class GroupMemberAdapter extends RecyclerView.Adapter<GroupMemberAdapter.
         return new ViewHolder(view);
     }
 
-    // 合并后的 onBindViewHolder 方法
+    // The merged onBindViewHolder method
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         User user = groupMembers.get(position);
         String remark = user.getGroups().get(user.username);
         holder.contactPeople.setText(user.username + " - " + remark);
 
-        // 拨打电话按钮点击事件
+        // Click event for the call button
         holder.btnCall.setOnClickListener(v -> {
-            // 拨打电话
+            // Make a phone call
             Intent intent = new Intent(Intent.ACTION_DIAL);
             intent.setData(Uri.parse("tel:" + user.username));
             v.getContext().startActivity(intent);
         });
 
-        // 编辑按钮点击事件
+        // Edit button click event
         holder.btnEdit.setOnClickListener(v -> {
             if (editClickListener != null) {
                 editClickListener.accept(user);
             }
         });
 
-        // 删除按钮点击事件
+        // Delete Button Click Event
         holder.btnDelete.setOnClickListener(v -> {
             if (deleteClickListener != null) {
                 deleteClickListener.accept(user);

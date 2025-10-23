@@ -28,12 +28,12 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class Accessibility extends AppCompatActivity {
     private static final String PREFS_NAME = "AccessibilityPrefs";
-    private static final String HIGH_CONTRAST_KEY = "high_contrast_mode";  // 键值用于存储高对比度模式状态
-    private static final String BACKGROUND_COLOR_KEY = "background_color"; // 键值用于存储背景颜色状态
-    private static final String COLORBLIND_MODE_KEY = "colorblind_mode"; // 键值用于存储色盲模式
+    private static final String HIGH_CONTRAST_KEY = "high_contrast_mode";  // The key-value pair is used to store the high-contrast mode state.
+    private static final String BACKGROUND_COLOR_KEY = "background_color"; // The key-value pair is used to store the background color state.
+    private static final String COLORBLIND_MODE_KEY = "colorblind_mode"; // The key value is used to store the color blindness mode.
     private ImageView mB_home;
-    private boolean isHighContrastModeEnabled = false;  // 追踪高对比度模式是否启用
-    private boolean isBackgroundBlack = false;  // 用于追踪背景颜色是否为黑色
+    private boolean isHighContrastModeEnabled = false;  // Track whether high contrast mode is enabled
+    private boolean isBackgroundBlack = false;  // Used to track whether the background color is black
     private Spinner colorblindModeSpinner;
     private String[] colorblindModes = {"None", "Red-Green Blind", "Blue-Yellow Blind", "Full Color Blind"};
     BottomNavigationView bottomNavigationView;
@@ -89,45 +89,45 @@ public class Accessibility extends AppCompatActivity {
         SharedPreferences preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         isHighContrastModeEnabled = preferences.getBoolean(HIGH_CONTRAST_KEY, false);
         isBackgroundBlack = preferences.getBoolean(BACKGROUND_COLOR_KEY, false);
-        int savedColorblindMode = preferences.getInt(COLORBLIND_MODE_KEY, 0); // 获取存储的色盲模式
+        int savedColorblindMode = preferences.getInt(COLORBLIND_MODE_KEY, 0); // Retrieve stored color blindness modes
 
-        // 设置高对比度开关
+        // Set High Contrast Switch
         Switch highContrastSwitch = findViewById(R.id.high_contrast_mode_switch1);
-        highContrastSwitch.setChecked(isHighContrastModeEnabled);  // 根据状态设置开关
+        highContrastSwitch.setChecked(isHighContrastModeEnabled);  // Set the switch according to the status
         highContrastSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             isHighContrastModeEnabled = isChecked;
             SharedPreferences.Editor editor = preferences.edit();
             editor.putBoolean(HIGH_CONTRAST_KEY, isChecked);
             editor.apply();
-            // 启用或禁用高对比度模式
+            // Enable or disable high contrast mode
             applyHighContrastMode(isChecked);
         });
 
-        // 设置背景颜色开关
+        // Set Background Color Switch
         Switch colorFilteringSwitch = findViewById(R.id.color_filtering_switch2);
-        colorFilteringSwitch.setChecked(isBackgroundBlack); // 根据存储的背景颜色状态设置
+        colorFilteringSwitch.setChecked(isBackgroundBlack); // Based on the stored background color state settings
         colorFilteringSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             isBackgroundBlack = isChecked;
             SharedPreferences.Editor editor = preferences.edit();
             editor.putBoolean(BACKGROUND_COLOR_KEY, isChecked);
             editor.apply();
-            // 启用或禁用黑色背景
+            // Enable or disable black background
             applyBackgroundColor(isChecked);
         });
 
-        // 设置色盲模式选择框
+        // Set Color Blind Mode Checkbox
         colorblindModeSpinner = findViewById(R.id.colorblind_mode_spinner);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, colorblindModes);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         colorblindModeSpinner.setAdapter(adapter);
 
-        // 恢复之前的选择
+        // Restore previous selection
         colorblindModeSpinner.setSelection(savedColorblindMode);
 
         colorblindModeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                // 存储用户选择的色盲模式
+                // Store the color blindness mode selected by the user
                 SharedPreferences.Editor editor = preferences.edit();
                 editor.putInt(COLORBLIND_MODE_KEY, position);
                 editor.apply();
@@ -150,19 +150,19 @@ public class Accessibility extends AppCompatActivity {
         });
 
 
-        // 根据存储的状态应用高对比度模式、背景颜色和色盲模式
+        // Apply high contrast mode, background color, and color blind mode based on the stored state.
         //applyHighContrastMode(isHighContrastModeEnabled);
         //applyBackgroundColor(isBackgroundBlack);
         //applyColorblindMode(savedColorblindMode);  // 应用色盲模式
     }
 
-    // 启用或禁用高对比度模式
+    // Enable or disable high contrast mode
     private void applyHighContrastMode(boolean enable) {
         View rootView = findViewById(R.id.main);
         traverseViewsAndApplyStyle(rootView, enable);
     }
 
-    // 遍历所有 TextView 并设置字体样式
+    // Iterate through all TextViews and set the font style
     private void traverseViewsAndApplyStyle(View view, boolean enable) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
@@ -184,22 +184,22 @@ public class Accessibility extends AppCompatActivity {
         }
     }
 
-    // 启用或禁用黑色背景
+    // Enable or disable black background
     private void applyBackgroundColor(boolean isBlack) {
         View rootView = findViewById(R.id.main);
         if (isBlack) {
-            rootView.setBackgroundColor(Color.BLACK);  // 设置背景为黑色
+            rootView.setBackgroundColor(Color.BLACK);  // Set the background to black
         } else {
-            rootView.setBackgroundColor(Color.WHITE);  // 设置背景为白色（默认）
+            rootView.setBackgroundColor(Color.WHITE);  // Set background to white (default)
         }
     }
 
-    // 根据选择的色盲模式调整应用颜色
+    // Adjust application colors based on the selected color blindness mode
     private void applyColorblindMode(int mode) {
         View rootView = findViewById(R.id.main);
 
         switch (mode) {
-            case 0: // None (没有色盲模式)
+            case 0: // None (No colorblind mode)
                 resetColorsToDefault(rootView);
                 break;
             case 1: // Red-Green Blind
@@ -214,11 +214,11 @@ public class Accessibility extends AppCompatActivity {
         }
     }
 
-    // 为红绿色盲调整颜色
+    // Adjust colors for red-green color blindness
     private void setColorsForRedGreenBlind(View view) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
-            textView.setTextColor(Color.BLUE); // 将红色和绿色替换为蓝色等高对比色
+            textView.setTextColor(Color.BLUE); // Replace red and green with blue and other high-contrast colors.
         }
 
         if (view instanceof ViewGroup) {
@@ -230,11 +230,11 @@ public class Accessibility extends AppCompatActivity {
         }
     }
 
-    // 为蓝黄色盲调整颜色
+    // Adjusted colors for blue-yellow color blindness
     private void setColorsForBlueYellowBlind(View view) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
-            textView.setTextColor(Color.RED); // 将蓝色和黄色替换为红色等高对比色
+            textView.setTextColor(Color.RED); // Replace blue and yellow with red and other high-contrast colors.
         }
 
         if (view instanceof ViewGroup) {
@@ -246,11 +246,11 @@ public class Accessibility extends AppCompatActivity {
         }
     }
 
-    // 为全色盲调整颜色
+    // Adjust colors for total color blindness
     private void setColorsForFullColorBlind(View view) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
-            textView.setTextColor(Color.GRAY); // 使用灰色
+            textView.setTextColor(Color.GRAY); // Use grey color
         }
 
         if (view instanceof ViewGroup) {
@@ -262,11 +262,11 @@ public class Accessibility extends AppCompatActivity {
         }
     }
 
-    // 恢复默认颜色
+    // Restore default colors
     private void resetColorsToDefault(View view) {
         if (view instanceof TextView) {
             TextView textView = (TextView) view;
-            textView.setTextColor(Color.BLACK); // 恢复默认颜色
+            textView.setTextColor(Color.BLACK); // Restore default colors
         }
 
         if (view instanceof ViewGroup) {
